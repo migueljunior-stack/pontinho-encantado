@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pontinho Encantado</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <!-- Logo e Background -->
+        <div class="login-left">
+            <div class="login-logo">
+                <i class="fas fa-magic"></i>
+                <h1>Pontinho Encantado</h1>
+                <p>Seja bem-vinda ao mundo mágico dos acessórios!</p>
+            </div>
+        </div>
+
+        <!-- Formulário -->
+        <div class="login-right">
+            <div class="login-card">
+                <div class="login-header">
+                    <h2><i class="fas fa-user-circle"></i> Acessar Conta</h2>
+                    <p>Entre para fazer seus pedidos mágicos</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Senha" required>
+                    </div>
+                    
+                    <div class="login-options">
+                        <label class="checkbox">
+                            <input type="checkbox" id="lembrar">
+                            <span class="checkmark"></span>
+                            Lembrar-me
+                        </label>
+                        <a href="#" class="forgot-password">Esqueceu a senha?</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary full-width">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Entrar
+                    </button>
+                </form>
+
+                <!-- Login Google -->
+                <div class="divider">
+                    <span>ou</span>
+                </div>
+                <button class="btn-google" onclick="loginGoogle()">
+                    <i class="fab fa-google"></i>
+                    Entrar com Google
+                </button>
+
+                <!-- Cadastro -->
+                <div class="login-footer">
+                    <p>Não tem conta? <a href="#" onclick="showRegister()">Cadastre-se</a></p>
+                    <p><i class="fas fa-crown"></i> <a href="admin.html">Área do Administrador</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Cadastro -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3><i class="fas fa-user-plus"></i> Crie sua Conta</h3>
+            <!-- Formulário de cadastro aqui -->
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/google-login.js"></script>
+</body>
+</html>

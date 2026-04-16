@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pontinho Encantado - Acessórios Femininos Premium</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <i class="fas fa-magic"></i>
+                    <span>Pontinho Encantado</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Início</a></li>
+                    <li><a href="#produtos" class="nav-link">Produtos</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <a href="login.html" class="login-btn">
+                        <i class="fas fa-user"></i>
+                        <span>Entrar</span>
+                    </a>
+                    <div class="cart-icon" onclick="toggleCart()">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </div>
+                    <div class="hamburger" onclick="toggleMenu()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Pontinho <span class="gradient-text">Encantado</span></h1>
+            <p class="hero-subtitle">Acessórios mágicos para mulheres que brilham. Entrega imediata! ✨</p>
+            <div class="hero-buttons">
+                <a href="#produtos" class="btn-primary">
+                    <i class="fas fa-shopping-bag"></i>
+                    Comprar Agora
+                </a>
+                <a href="#produtos" class="btn-secondary">
+                    <i class="fas fa-star"></i>
+                    Ver Novidades
+                </a>
+            </div>
+        </div>
+        <div class="hero-slider">
+            <div class="slide active">
+                <img src="https://images.unsplash.com/photo-1570985731237-d9e37a71bd84?w=800" alt="Brincos dourados Pontinho Encantado">
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1608043152265-86bb9f7c888a?w=800" alt="Colar elegante Pontinho Encantado">
+            </div>
+            <div class="slide">
+                <img src="https://images.unsplash.com/photo-1616716455067-afa709b3b793?w=800" alt="Pulseiras chiques Pontinho Encantado">
+            </div>
+        </div>
+    </section>
+
+    <!-- Produtos Section -->
+    <section id="produtos" class="produtos">
+        <div class="container">
+            <h2 class="section-title">Nossos <span class="gradient-text">Encantos</span></h2>
+            <div class="filtros">
+                <button class="filtro-btn active" data-filtro="todos">Todos</button>
+                <button class="filtro-btn" data-filtro="brincos">Brincos</button>
+                <button class="filtro-btn" data-filtro="colares">Colares</button>
+                <button class="filtro-btn" data-filtro="pulseiras">Pulseiras</button>
+                <button class="filtro-btn" data-filtro="aneis">Anéis</button>
+                <button class="filtro-btn" data-filtro="conjuntos">Conjuntos</button>
+            </div>
+            <div class="grid-produtos" id="produtos-grid">
+                <!-- Produtos carregados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" class="sobre">
+        <div class="container">
+            <div class="sobre-content">
+                <div class="sobre-text">
+                    <h2>Por que escolher o <span class="gradient-text">Pontinho Encantado?</span></h2>
+                    <div class="sobre-features">
+                        <div class="feature">
+                            <i class="fas fa-bolt"></i>
+                            <div>
+                                <h4>Entrega Mágica</h4>
+                                <p>Saída no mesmo dia da compra</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shipping-fast"></i>
+                            <div>
+                                <h4>Frete Grátis</h4>
+                                <p>Acima de R$ 150 em todo Brasil</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h4>7 Dias Garantia</h4>
+                                <p>Troca ou devolução sem custo</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-gift"></i>
+                            <div>
+                                <h4>Embalagem Premium</h4>
+                                <p>Pronta para presente</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sobre-image">
+                    <img src="https://images.unsplash.com/photo-1556228574-b5f4a20f5585?w=600" alt="Loja Pontinho Encantado">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carrinho Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-bag"></i> Carrinho Pontinho Encantado</h3>
+                <span class="close-cart" onclick="toggleCart()">&times;</span>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p>Carrinho vazio. Adicione produtos mágicos! ✨</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <strong>Total: R$ <span id="cartTotal">0,00</span></strong>
+                </div>
+                <a href="pedido.html" class="btn-primary checkout-btn">
+                    <i class="fas fa-credit-card"></i>
+                    Finalizar Pedido
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-magic"></i> Pontinho Encantado</h3>
+                    <p>Onde cada detalhe faz a diferença!</p>
+                    <div class="social-links">
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Links Encantados</h4>
+                    <ul>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="pedido.html">Fazer Pedido</a></li>
+                        <li><a href="login.html">Minha Conta</a></li>
+                        <li><a href="#sobre">Sobre Nós</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contato Mágico</h4>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                    <p><i class="fas fa-envelope"></i> contato@pontinhoencantado.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> São Paulo - SP</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 <strong>Pontinho Encantado</strong>. Todos os direitos reservados. ✨</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/carrinho.js"></script>
+    <script src="js/google-login.js"></script>
+</body>
+</html>
+<a href="https://wa.me/5517997355401?text=Olá! Vi o Pontinho Encantado e quero saber mais..." 
+   class="whatsapp-float">
+    <i class="fab fa-whatsapp"></i>
+    <span>WhatsApp</span>
+</a>
